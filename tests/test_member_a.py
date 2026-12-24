@@ -6,7 +6,7 @@ from ai_client import make_fake_ask
 def test_click_shows_message_and_all_cards(monkeypatch):
     monkeypatch.setattr(app, "ask", make_fake_ask(app.FAKE_REPLY))
     text = app.on_click("今天教分層架構", "基礎")
-    assert text.startswith("已產生 2 張卡片。")
+    assert text.startswith("已產生 3 張卡片。")
     assert text.count("A：") == 3
 
 
