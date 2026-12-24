@@ -26,7 +26,7 @@ def parse_cards(text):
     """把 AI 的回覆整理成 [{"q": 問題, "a": 答案}]，不成對的略過。"""
     cards, question = [], None
     for raw_line in (text or "").splitlines():
-        line = raw_line.strip()
+        line = raw_line.replace("**", "").strip()   # AI 有時會把 Q:、A: 寫成粗體
         new_question = _content_after(line, "Q")
         answer = _content_after(line, "A")
         if new_question is not None:

@@ -47,3 +47,7 @@ def test_parse_full_width_colon_and_unpaired_lines():
 def test_prompt_contains_level_count_and_notes():
     prompt = service.build_prompt("今天教 CI", "進階")
     assert all(text in prompt for text in ["進階", "3 張", "Q:", "A:", "今天教 CI"])
+
+
+def test_parse_bold_markdown():
+    assert service.parse_cards("**Q:** 問\n**A:** 答") == [{"q": "問", "a": "答"}]
