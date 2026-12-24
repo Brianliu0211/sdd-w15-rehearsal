@@ -34,3 +34,7 @@
 | A | `app.py`、`tests/test_member_a.py` |
 | B | `service.py`、`tests/test_member_b.py` |
 | C | `ai_client.py`、`tests/test_member_c.py` |
+
+## 示範網站
+
+main 更新且測試通過後，自動部署到 https://brianliu0211.github.io/sdd-w15-rehearsal/ （用假的 AI 產生示範卡片）。
