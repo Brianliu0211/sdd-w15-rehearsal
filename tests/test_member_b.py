@@ -8,7 +8,7 @@ from config import MAX_INPUT_CHARS
 @pytest.mark.parametrize("notes, level, expected_calls", [
     ("筆記", "基礎", 1),
     ("", "基礎", 0),
-    ("字" * (MAX_INPUT_CHARS + 1), "基礎", 1),
+    ("字" * (MAX_INPUT_CHARS + 1), "基礎", 0),
     ("筆記", "不存在的難度", 0),
 ])
 def test_ask_is_called_only_for_valid_input(notes, level, expected_calls):
