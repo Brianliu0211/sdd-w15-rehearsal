@@ -29,7 +29,8 @@ def on_click(notes, level):
 
 with gr.Blocks(title=APP_TITLE) as demo:
     gr.Markdown(f"# {APP_TITLE}")
-    notes_box = gr.Textbox(label=f"課堂筆記（{MAX_INPUT_CHARS} 字以內）", lines=8)
+    notes_box = gr.Textbox(label=f"課堂筆記（{MAX_INPUT_CHARS} 字以內）", lines=8,
+                           placeholder="把上課筆記貼在這裡")
     level_box = gr.Dropdown(choices=LEVELS, value=LEVELS[0], label="難度")
     button = gr.Button("產生卡片")
     output = gr.Markdown()
