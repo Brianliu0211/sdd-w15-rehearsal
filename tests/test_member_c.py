@@ -19,4 +19,4 @@ def test_missing_key_raises_clear_error(monkeypatch):
 def test_missing_key_does_not_crash_system(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "")
     result = service.make_cards("筆記", "基礎", make_groq_ask())
-    assert result["message"] == "AI 回覆格式不正確，請再試一次。"
+    assert result["message"] == "AI 暫時無法回應，請稍後再試。"
