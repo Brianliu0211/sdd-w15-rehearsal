@@ -18,7 +18,7 @@ def make_groq_ask(model=MODEL):
         key = os.environ.get("GROQ_API_KEY")
         if not key:
             raise RuntimeError("找不到 GROQ_API_KEY，請建立 .env")
-        response = Groq(api_key=key).chat.completions.create(
+        response = Groq(api_key=key, timeout=30).chat.completions.create(
             model=model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
